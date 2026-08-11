@@ -1,9 +1,9 @@
-# vim: expandtab:shiftwidth=4
-# __vimjumplist
+# vim: expandtab:shiftwidth=4:ft=sieve
 
 #
 #
-# protonmail://email@pm.me:/settings/filters/ephemeral.pm.sieve
+# ~chewygumxx/email-sieve.git
+# ::: :/ephemeral.pm.sieve
 #
 #
 
@@ -14,14 +14,13 @@
 # NON-PORTABLE:	
 # - Requires proprietary Proton Mail extension "vnd.proton.expire"
 #
-
-#
-# ** Configuration 
-#    -> Labels and Folders
+# Configuration :
+# - Labels and Folders
 #
 # The following variables must be set to an existing folder or label.
 # They can also be set to "Inbox"
 #
+
 
 require ["vnd.proton.expire", "fileinto", "variables"];
 
