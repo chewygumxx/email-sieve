@@ -29,12 +29,11 @@ set "conf_fileinto_1day"   "Ephemeral: 1 day";
 set "conf_fileinto_1week"  "Ephemeral: 1 week";
 set "conf_fileinto_1month" "Ephemeral: 1 mon";
 
-#
-# ** Configuration: End
-#
+# ----------
+# Functions
+# ----------
 
 # Delete after 1 hour
-# __vimjump_1hr
 if header :contains "subject" [
     "security code",
     "single-use code",
@@ -60,7 +59,6 @@ if header :contains "subject" [
 }
 
 # Delete after 1 day
-# __vimjump_1day
 if header :contains "subject" [
     "privacy policy",
     "user agreement",
@@ -78,7 +76,6 @@ if header :contains "subject" [
 }
 
 # Delete after 1 week
-# __vimjump_1week
 if header :contains "subject" [
     "account registration",
     "registration is completed",
@@ -107,7 +104,6 @@ if header :contains "subject" [
 }
 
 # Delete after 1 month
-# __vimjump_1month      
 if header :contains "subject" [
     "__template_item",
 
@@ -116,12 +112,3 @@ if header :contains "subject" [
     expire   "day" "30";
     fileinto "${conf_fileinto_1month}";
 }
-
-
-
-
-# __vimjumplist
-# __vimjump_1hr
-# __vimjump_1day
-# __vimjump_1week
-# __vimjump_1month
