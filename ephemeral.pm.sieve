@@ -22,7 +22,7 @@
 #
 
 
-require ["vnd.proton.expire", "fileinto", "variables"];
+require ["vnd.proton.expire", "fileinto", "variables", "regex"];
 
 set "conf_fileinto_1hour"  "Ephemeral: 1 hr";
 set "conf_fileinto_1day"   "Ephemeral: 1 day";
@@ -111,4 +111,16 @@ if header :contains "subject" [
 ] {
     expire   "day" "30";
     fileinto "${conf_fileinto_1month}";
+}
+
+# Archive npm publish receipts unread for 30 days.
+# Omit the Archive action if conf_fileinto_1month names a folder.
+if allof (
+    address :is "from" "support@npmjs.com",
+    header :regex "subject"
+        "^Successfully published @chewygumxx/[a-z0-9._-]+@[0-9]+[.][0-9]+[.][0-9]+(-[a-z0-9.-]+)?([+][a-z0-9.-]+)?$"
+) {
+    expire   "day" "30";
+    fileinto "${conf_fileinto_1month}";
+    fileinto "Archive";
 }
